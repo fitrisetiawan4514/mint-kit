@@ -10,10 +10,10 @@ _AMOUNT = re.compile(r"[0-9]+(?:\.[0-9]{1,2})?")
 def summarize_csv(text: str) -> dict[str, int]:
     """Return category totals in cents, sorted by category.
 
-    Require category and amount columns. Amounts must be nonnegative,
-    plain decimal numbers with at most two fractional digits.
+    Require category and amount columns. Accept an optional leading BOM.
+    Amounts must be nonnegative, plain decimals with at most two fractional digits.
     """
-    reader = csv.DictReader(io.StringIO(text), strict=True)
+    reader = csv.DictReader(io.StringIO(text.removeprefix("\ufeff")), strict=True)
     totals: dict[str, int] = {}
     try:
         headers = reader.fieldnames

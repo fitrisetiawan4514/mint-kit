@@ -17,6 +17,24 @@ class SummaryTests(unittest.TestCase):
     def test_header_only_is_empty(self):
         self.assertEqual(summarize_csv("category,amount\n"), {})
 
+    def test_accepts_leading_bom(self):
+        cases = (
+            ("\ufeffcategory,amount\nfood,2.50\n", {"food": 250}),
+            ('\ufeff"amount",category\n2.50,food\n', {"food": 250}),
+            ("\ufeffcategory,amount\n", {}),
+        )
+        for text, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(summarize_csv(text), expected)
+
+    def test_rejects_misplaced_or_repeated_header_bom(self):
+        for text in (
+            "category,\ufeffamount\n",
+            "\ufeff\ufeffcategory,amount\n",
+        ):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                summarize_csv(text)
+
     def test_rejects_invalid_headers(self):
         for text in ("", "category,cost\n", "category,category\n", "category,amount,note\n"):
             with self.subTest(text=text), self.assertRaises(ValueError):

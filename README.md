@@ -12,6 +12,7 @@ Small CSV expense summaries. Python 3.9+, standard library only.
 ## Notes
 
 - Input needs exactly `category` and `amount` columns, in either order.
+- An optional leading Unicode BOM (`U+FEFF`) is accepted.
 - Categories are trimmed; totals are sorted by category.
 - Amounts are nonnegative decimals with at most two fractional digits.
 - Results use integer cents, avoiding floating-point rounding.
