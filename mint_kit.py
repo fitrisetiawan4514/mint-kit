@@ -13,7 +13,9 @@ def summarize_csv(text: str) -> dict[str, int]:
     Require category and amount columns. Accept an optional leading BOM.
     Amounts must be nonnegative, plain decimals with at most two fractional digits.
     """
-    reader = csv.DictReader(io.StringIO(text.removeprefix("\ufeff")), strict=True)
+    reader = csv.DictReader(
+        io.StringIO(text.removeprefix("\ufeff"), newline=""), strict=True
+    )
     totals: dict[str, int] = {}
     try:
         headers = reader.fieldnames
